@@ -1,142 +1,114 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
+.mainPage {
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  height: 100%;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
+.navContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: rgb(233, 233, 233);
+  font-size: 12px;
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+
+  @media (max-width:768px) {
+    padding: 10px 18px;
+    font-size: 10px;
+  }
 }
 
-.ctas a {
+.footerContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: rgb(233, 233, 233);
+  font-size: 10px;
+  width: 100%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  z-index: 10;
+
+  a {
+    color: rgb(233, 233, 233);
+  }
+
+  @media (max-width:768px) {
+    padding: 10px 18px;
+    font-size: 9px;
+  }
+}
+
+.navContainer span {
+  pointer-events: auto;
+}
+
+.navContainer span:nth-child(2) {
+  text-align: center;
+}
+
+.navContainer span:last-child {
+  text-align: end;
+}
+
+.infoContainer {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  color: rgb(233, 233, 233);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  pointer-events: none;
+
+  @media (max-width:768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    font-size: 10px;
+    gap: 80px;
+  }
+}
+
+.galleryTitle {
+  width: 50%;
+  padding-left: 60px;
+
+  @media (max-width:768px) {
+    width: 100%;
+    padding-left: 0;
+  }
+}
+
+.textContent {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  width: 50%;
+  padding-left: 60px;
+
+  @media (max-width:768px) {
+    width: 100%;
+    padding-left: 0;
+  }
+
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
-}
+.textInner {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  width: 400px;
 
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  @media (max-width:768px) {
+    gap: 20px;
+    width: 100%;
   }
 }
