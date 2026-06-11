@@ -2,7 +2,7 @@
 import { Experience } from "./Experience";
 import styles from "./page.module.css";
 import { Canvas } from "@react-three/fiber";
-import { ScrollControls } from "@react-three/drei";
+import { ScrollControls, useProgress } from "@react-three/drei";
 import { Suspense, useState, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -53,6 +53,24 @@ export default function Home() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [displayIndex, setDisplayIndex] = useState(0);
   const textInnerRef = useRef<HTMLDivElement>(null);
+
+  const { active, progress } = useProgress();
+  const [showLoader, setShowLoader] = useState(true);
+  const loaderRef = useRef<HTMLDivElement>(null);
+
+  // Slide up loading screen when loading is complete
+  useGSAP(() => {
+    if (!active && progress === 100) {
+      gsap.to(loaderRef.current, {
+        yPercent: -100,
+        duration: 0.8,
+        ease: "power3.inOut",
+        onComplete: () => {
+          setShowLoader(false);
+        }
+      });
+    }
+  }, { dependencies: [active, progress], revertOnUpdate: true });
 
   useGSAP(() => {
     if (activeIndex === displayIndex) return;
@@ -122,6 +140,14 @@ export default function Home() {
       <div className={styles.footerContainer}>
         <span>Inspired by: Houmahani Kane's <a href="https://tympanus.net/Tutorials/DepthGallery/" target="_blank">work</a></span>
       </div>
+      {showLoader && (
+        <div ref={loaderRef} className={styles.loaderScreen}>
+          <div className={styles.loaderLogo}>
+            {/* <span>PLAYGROUND</span> */}
+            <span className={styles.loaderProgress}>{Math.round(progress)}%</span>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
